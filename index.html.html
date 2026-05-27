@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Fun Learning — Jagad Raya | Batas.study</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --toska: #2ab29b;
+  --yellow: #f3b94e;
+  --pink: #e45385;
+  --purple: #a37fb7;
+  --blue: #34aadc;
+  --bg: #fdfaf0;
+  --navy: #1c2d5a;
+  --navy-soft: #2d4080;
+  --white: #ffffff;
+  --gray: #f0ede0;
+  --gray2: #e8e4d4;
+  --text-muted: #7a8aaa;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 24px rgba(28,45,90,0.10);
+  --shadow-sm: 0 2px 8px rgba(28,45,90,0.07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* SCREENS */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: block; }
+
+/* HOME */
+.home-header {
+  background: var(--navy);
+  padding: 2.5rem 1.5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.home-header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: var(--toska);
+  opacity: 0.15;
+}
+.home-header::after {
+  content: '';
+  position: absolute;
+  bottom: -30px; left: -30px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: var(--yellow);
+  opacity: 0.15;
+}
+.brand { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--toska); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.home-title { font-family: 'Montserrat', sans-serif; font-size: 26px; font-weight: 800; color: var(--white); line-height: 1.2; margin-bottom: 0.4rem; }
+.home-sub { font-size: 13px; color: rgba(255,255,255,0.6); }
+.murid-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 100px;
+  padding: 6px 14px;
+  margin-top: 1rem;
+  font-size: 13px; color: var(--white); font-weight: 500;
+}
+.murid-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--toska); }
+
+.home-body { padding: 1.5rem; }
+.tema-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--toska);
+}
+.tema-label { font-size: 11px; font-weight: 700; color: var(--toska); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+.tema-title { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; color: var(--navy); }
+.tema-desc { font-size: 13px; color: var(--text-muted); margin-top: 4px; line-height: 1.5; }
+
+.pertemuan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pertemuan-card {
+  border-radius: var(--radius);
+  padding: 1.25rem 1rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  border: none;
+  text-align: left;
+  width: 100%;
+}
+.pertemuan-card:active { transform: scale(0.97); }
+.pertemuan-card.p1 { background: var(--toska); }
+.pertemuan-card.p2 { background: var(--blue); }
+.pertemuan-card.p3 { background: var(--purple); }
+.pertemuan-card.p4 { background: var(--pink); }
+.p-num { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.p-title { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 800; color: var(--white); line-height: 1.3; margin-bottom: 4px; }
+.p-sub { font-size: 11px; color: rgba(255,255,255,0.75); line-height: 1.4; }
+.p-arrow { position: absolute; bottom: 12px; right: 12px; font-size: 18px; color: rgba(255,255,255,0.5); }
+
+/* PERTEMUAN PAGE */
+.page-header {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--white);
+  border-bottom: 1px solid var(--gray2);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.back-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--gray);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  color: var(--navy);
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.back-btn:active { background: var(--gray2); }
+.page-header-text { flex: 1; }
+.page-header-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+.page-header-title { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+
+.page-body { padding: 1.5rem; }
+
+.hero-card {
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: -20px; right: -20px;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+}
+.hero-pertemuan { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.75); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.hero-title { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+.hero-hadits { font-size: 12px; color: rgba(255,255,255,0.8); line-height: 1.5; font-style: italic; }
+
+.section-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+
+.info-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+.info-card-title { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.info-card-body { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+.fun-learning-btn {
+  width: 100%;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  transition: transform 0.2s;
+  text-align: left;
+}
+.fun-learning-btn:active { transform: scale(0.98); }
+.fun-btn-left { flex: 1; }
+.fun-btn-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; opacity: 0.8; }
+.fun-btn-title { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 800; line-height: 1.3; }
+.fun-btn-sub { font-size: 12px; opacity: 0.8; margin-top: 3px; }
+.fun-btn-icon { font-size: 28px; margin-left: 12px; }
+
+/* GAME SCREENS */
+.game-wrap { padding: 1.5rem; max-width: 600px; margin: 0 auto; }
+
+.game-topbar { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; }
+.game-title-text { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 800; color: var(--navy); }
+.game-sub-text { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.badge-pill { font-size: 11px; padding: 4px 12px; border-radius: 100px; font-weight: 700; white-space: nowrap; }
+
+.stats-row { display: grid; gap: 8px; margin-bottom: 1.25rem; }
+.stats-row.col3 { grid-template-columns: repeat(3, 1fr); }
+.stats-row.col4 { grid-template-columns: repeat(4, 1fr); }
+.stat-box { background: var(--white); border-radius: var(--radius-sm); padding: 10px 10px; box-shadow: var(--shadow-sm); }
+.stat-label { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+.stat-val { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; color: var(--navy); }
+.stat-val.toska { color: var(--toska); }
+.stat-val.yellow { color: var(--yellow); }
+.stat-val.pink { color: var(--pink); }
+.stat-val.blue { color: var(--blue); }
+
+.progress-bar { height: 5px; background: var(--gray2); border-radius: 3px; margin-bottom: 1.25rem; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; transition: width 0.35s ease; }
+
+.card-box {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+.arabic-xl { font-size: clamp(28px, 7vw, 52px); color: var(--navy); line-height: 2; direction: rtl; max-width: 100%; }
+.arabic-lg { font-size: clamp(22px, 5vw, 36px); color: var(--navy); line-height: 2.2; direction: rtl; max-width: 100%; }
+.arabic-md { font-size: clamp(18px, 4vw, 26px); color: var(--navy); line-height: 2.2; direction: rtl; max-width: 100%; text-align: right; }
+
+.start-icon { font-size: 40px; margin-bottom: 4px; }
+.start-title { font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 800; color: var(--navy); }
+.start-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; max-width: 320px; }
+
+.rules-box { background: var(--gray); border-radius: var(--radius-sm); padding: 0.75rem 1rem; text-align: left; width: 100%; max-width: 360px; }
+.rule-item { font-size: 12px; color: var(--text-muted); padding: 3px 0; display: flex; gap: 8px; line-height: 1.5; }
+.rule-num { font-weight: 700; color: var(--navy); min-width: 16px; }
+
+.status-pill { font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 100px; }
+.pill-running { background: #e8f4fd; color: var(--blue); }
+.pill-done { background: #e8f8f4; color: var(--toska); }
+.pill-warn { background: #fff4e0; color: #c07a00; }
+.pill-danger { background: #fde8ef; color: var(--pink); }
+
+.btn-row-game { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.gbtn { cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 100px; border: none; transition: transform 0.15s, opacity 0.15s; -webkit-tap-highlight-color: transparent; }
+.gbtn:active { transform: scale(0.95); }
+.gbtn-primary { background: var(--navy); color: var(--white); }
+.gbtn-toska { background: var(--toska); color: var(--white); }
+.gbtn-blue { background: var(--blue); color: var(--white); }
+.gbtn-pink { background: var(--pink); color: var(--white); }
+.gbtn-purple { background: var(--purple); color: var(--white); }
+.gbtn-yellow { background: var(--yellow); color: var(--navy); }
+.gbtn-success { background: #e8f8f4; color: var(--toska); border: 2px solid var(--toska); }
+.gbtn-danger { background: #fde8ef; color: var(--pink); border: 2px solid var(--pink); }
+.gbtn-gray { background: var(--gray); color: var(--navy); }
+.gbtn-warn { background: #fff4e0; color: #c07a00; border: 2px solid #f3b94e; }
+
+.result-box {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.25rem;
+}
+.result-big { font-family: 'Montserrat', sans-serif; font-size: 52px; font-weight: 800; color: var(--navy); }
+.result-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; margin-bottom: 1rem; }
+.result-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+.result-card { border-radius: var(--radius-sm); padding: 1rem; }
+.result-name { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+.result-score-num { font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 800; }
+.result-msg { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+.hadiah-pill { display: inline-block; background: #fff4e0; color: #c07a00; font-size: 13px; font-weight: 700; padding: 8px 20px; border-radius: 100px; border: 2px solid var(--yellow); }
+.lulus-pill { display: inline-block; background: #e8f8f4; color: var(--toska); font-size: 13px; font-weight: 700; padding: 8px 20px; border-radius: 100px; border: 2px solid var(--toska); }
+.gagal-pill { display: inline-block; background: #fde8ef; color: var(--pink); font-size: 13px; font-weight: 700; padding: 8px 20px; border-radius: 100px; border: 2px solid var(--pink); }
+
+/* CATATAN TABLE */
+.catatan-section { margin-top: 1.5rem; }
+.catatan-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; padding-bottom: 4px; border-bottom: 2px solid var(--gray2); }
+.table-wrap { border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--gray2); }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { background: var(--gray); color: var(--text-muted); font-weight: 700; padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--gray2); }
+td { padding: 10px; border-bottom: 1px solid var(--gray2); color: var(--navy); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.answer-line { border-bottom: 1.5px solid var(--gray2); min-height: 28px; width: 100%; }
+.tag-lancar { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 100px; background: #e8f8f4; color: var(--toska); }
+.tag-macet { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 100px; background: #fde8ef; color: var(--pink); }
+
+/* WORKSHEET */
+.ws-section { margin-bottom: 1.5rem; }
+.ws-section-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; padding-bottom: 4px; border-bottom: 2px solid var(--gray2); }
+.ws-card { background: var(--white); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 0.75rem; box-shadow: var(--shadow-sm); }
+.ws-ar { font-size: clamp(20px, 5vw, 28px); direction: rtl; text-align: right; line-height: 2.2; color: var(--navy); margin-bottom: 0.75rem; }
+.ws-label { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; }
+.radio-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.radio-opt { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; cursor: pointer; padding: 6px 12px; border-radius: 100px; border: 2px solid var(--gray2); color: var(--navy); transition: all 0.15s; background: var(--bg); }
+.radio-opt input { margin: 0; }
+.radio-opt.opt-lancar:has(input:checked) { background: #e8f8f4; border-color: var(--toska); color: var(--toska); }
+.radio-opt.opt-cukup:has(input:checked) { background: #fff4e0; border-color: var(--yellow); color: #c07a00; }
+.radio-opt.opt-ulang:has(input:checked) { background: #fde8ef; border-color: var(--pink); color: var(--pink); }
+.write-box { border-bottom: 2px solid var(--gray2); min-height: 36px; width: 100%; margin-top: 6px; }
+.score-input { width: 64px; border: 2px solid var(--gray2); border-radius: var(--radius-sm); padding: 6px 8px; font-size: 14px; font-family: inherit; font-weight: 700; background: var(--bg); color: var(--navy); text-align: center; -webkit-appearance: none; }
+.komitmen-box { border-bottom: 2px solid var(--gray2); min-height: 56px; width: 100%; }
+.summary-grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 1rem; }
+.sum-card { border-radius: var(--radius-sm); padding: 12px; text-align: center; }
+.sum-num { font-family: 'Montserrat', sans-serif; font-size: 30px; font-weight: 800; }
+.sum-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; margin-top: 2px; }
+.sum-card.sl { background: #e8f8f4; } .sum-card.sl .sum-num, .sum-card.sl .sum-lbl { color: var(--toska); }
+.sum-card.sc { background: #fff4e0; } .sum-card.sc .sum-num, .sum-card.sc .sum-lbl { color: #c07a00; }
+.sum-card.su { background: #fde8ef; } .sum-card.su .sum-num, .sum-card.su .sum-lbl { color: var(--pink); }
+
+/* SIMULASI */
+.timer-display { font-family: 'Montserrat', sans-serif; font-size: 52px; font-weight: 800; color: var(--navy); text-align: center; padding: 0.75rem 0; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+.timer-display.warn { color: var(--pink); }
+.sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sign-card { background: var(--white); border-radius: var(--radius-sm); padding: 1.25rem; text-align: center; box-shadow: var(--shadow-sm); }
+.sign-space { min-height: 48px; border-bottom: 2px solid var(--gray2); margin-bottom: 6px; }
+.sign-label { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+.info-header { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 1.25rem; }
+.info-field { background: var(--white); border-radius: var(--radius-sm); padding: 10px; box-shadow: var(--shadow-sm); }
+.info-field-label { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+.info-field-line { border-bottom: 2px solid var(--gray2); min-height: 22px; }
+
+/* FOOTER NOTE */
+.footer-note { font-size: 11px; color: var(--text-muted); text-align: center; padding: 1.5rem; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- ===================== HOME ===================== -->
+<div class="screen active" id="screen-home">
+  <div class="home-header">
+    <div class="brand">Batas.study</div>
+    <div class="home-title">Fun Learning<br>Al-Qur'an</div>
+    <div class="home-sub">Tilawati Jilid 3 · 4 Pertemuan</div>
+    <div class="murid-badge"><div class="murid-dot"></div> Jagad Raya</div>
+  </div>
+  <div class="home-body">
+    <div class="tema-card">
+      <div class="tema-label">Tema Besar</div>
+      <div class="tema-title">Jiwa Juara Muslim</div>
+      <div class="tema-desc">Menghubungkan semangat seorang atlet dengan nilai-nilai Islam yang kuat.</div>
+    </div>
+    <div class="section-label">Pilih Pertemuan</div>
+    <div class="pertemuan-grid">
+      <button class="pertemuan-card p1" onclick="goto('screen-p1')">
+        <div class="p-num">Pertemuan 1</div>
+        <div class="p-title">Niat & Awal yang Benar</div>
+        <div class="p-sub">Umar bin Khattab</div>
+        <div class="p-arrow">→</div>
+      </button>
+      <button class="pertemuan-card p2" onclick="goto('screen-p2')">
+        <div class="p-num">Pertemuan 2</div>
+        <div class="p-title">Sabar & Pantang Menyerah</div>
+        <div class="p-sub">Nabi Ayyub AS</div>
+        <div class="p-arrow">→</div>
+      </button>
+      <button class="pertemuan-card p3" onclick="goto('screen-p3')">
+        <div class="p-num">Pertemuan 3</div>
+        <div class="p-title">Disiplin & Latihan</div>
+        <div class="p-sub">Abdullah bin Umar RA</div>
+        <div class="p-arrow">→</div>
+      </button>
+      <button class="pertemuan-card p4" onclick="goto('screen-p4')">
+        <div class="p-num">Pertemuan 4</div>
+        <div class="p-title">Menang & Kalah dengan Iman</div>
+        <div class="p-sub">Perang Uhud</div>
+        <div class="p-arrow">→</div>
+      </button>
+    </div>
+    <div class="footer-note">Batas.study · Private Teacher Al-Qur'an<br>Metode Tilawati · 90 menit/pertemuan</div>
+  </div>
+</div>
+
+<!-- ===================== PERTEMUAN 1 ===================== -->
+<div class="screen" id="screen-p1">
+  <div class="page-header">
+    <button class="back-btn" onclick="goto('screen-home')">←</button>
+    <div class="page-header-text">
+      <div class="page-header-label">Pertemuan 1</div>
+      <div class="page-header-title">Niat & Awal yang Benar</div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="hero-card" style="background:var(--toska);">
+      <div class="hero-pertemuan">Pertemuan 1 · Jiwa Juara Muslim</div>
+      <div class="hero-title">Niat & Awal yang Benar</div>
+      <div class="hero-hadits">"Sesungguhnya segala amal itu tergantung pada niatnya." — HR. Bukhari & Muslim</div>
+    </div>
+    <div class="section-label" style="margin-bottom:0.75rem;">Materi Pertemuan Ini</div>
+    <div class="info-card">
+      <div class="info-card-title">📖 Berkisah</div>
+      <div class="info-card-body">Kisah Umar bin Khattab sebelum masuk Islam — sosok kuat yang hidupnya berubah total ketika niatnya berubah. Kekuatan fisik tanpa arah yang benar bisa jadi sia-sia.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">🕌 Aqidah & Akhlak</div>
+      <div class="info-card-body">Mengenal hadits niat: <span style="font-family:serif; font-size:15px; direction:rtl; display:inline;">إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ</span> dan mengaitkannya dengan kehidupan Jagad sebagai atlet sepakbola.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">🏆 Pesan Moral</div>
+      <div class="info-card-body">Kekuatan sejati dimulai dari niat yang lurus. Setiap pertandingan dan setiap bacaan dimulai dari niat.</div>
+    </div>
+    <div class="section-label" style="margin-bottom:0.75rem;">Fun Learning Tilawati</div>
+    <button class="fun-learning-btn" style="background:var(--toska); color:var(--white);" onclick="goto('screen-duel')">
+      <div class="fun-btn-left">
+        <div class="fun-btn-label">Fun Learning</div>
+        <div class="fun-btn-title">⚔️ Tilawati Duel</div>
+        <div class="fun-btn-sub">Siapa paling cepat & benar?</div>
+      </div>
+      <div class="fun-btn-icon">→</div>
+    </button>
+  </div>
+</div>
+
+<!-- ===================== PERTEMUAN 2 ===================== -->
+<div class="screen" id="screen-p2">
+  <div class="page-header">
+    <button class="back-btn" onclick="goto('screen-home')">←</button>
+    <div class="page-header-text">
+      <div class="page-header-label">Pertemuan 2</div>
+      <div class="page-header-title">Sabar & Pantang Menyerah</div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="hero-card" style="background:var(--blue);">
+      <div class="hero-pertemuan">Pertemuan 2 · Jiwa Juara Muslim</div>
+      <div class="hero-title">Sabar & Pantang Menyerah</div>
+      <div class="hero-hadits">"Seorang juara sejati tidak diukur dari berapa kali menang, tapi dari berapa kali bangkit setelah jatuh."</div>
+    </div>
+    <div class="section-label" style="margin-bottom:0.75rem;">Materi Pertemuan Ini</div>
+    <div class="info-card">
+      <div class="info-card-title">📖 Berkisah</div>
+      <div class="info-card-body">Kisah Nabi Ayyub AS — diuji dengan sakit bertahun-tahun, kehilangan harta dan keluarga, namun tidak pernah berhenti bersabar dan berdoa kepada Allah.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">🕌 Aqidah & Akhlak</div>
+      <div class="info-card-body">Sabar bukan berarti diam, tapi tetap bergerak sambil berserah kepada Allah. Dikaitkan dengan pengalaman cedera atau kekalahan dalam sepakbola.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">🏆 Pesan Moral</div>
+      <div class="info-card-body">Setiap ujian dari Allah pasti ada hikmahnya. Bangkit setelah jatuh adalah tanda seorang juara sejati.</div>
+    </div>
+    <div class="section-label" style="margin-bottom:0.75rem;">Fun Learning Tilawati</div>
+    <button class="fun-learning-btn" style="background:var(--blue); color:var(--white);" onclick="goto('screen-race')">
+      <div class="fun-btn-left">
+        <div class="fun-btn-label">Fun Learning</div>
+        <div class="fun-btn-title">🏁 Race to Read</div>
+        <div class="fun-btn-sub">Seberapa lancar bacaanmu?</div>
+      </div>
+      <div class="fun-btn-icon">→</div>
+    </button>
+  </div>
+</div>
+
+<!-- ===================== PERTEMUAN 3 ===================== -->
+<div class="screen" id="screen-p3">
+  <div class="page-header">
+    <button class="back-btn" onclick="goto('screen-home')">←</button>
+    <div class="page-header-text">
+      <div class="page-header-label">Pertemuan 3</div>
+      <div class="page-header-title">Disiplin & Latihan</div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="hero-card" style="background:var(--purple);">
+      <div class="hero-pertemuan">Pertemuan 3 · Jiwa Juara Muslim</div>
+      <div class="hero-title">Disiplin & Latihan</div>
+      <div class="hero-hadits">"Mukmin yang kuat lebih baik dan lebih dicintai Allah daripada Mukmin yang lemah." — HR. Muslim</div>
+    </div>
+    <div class="section-label" style="margin-bottom:0.75rem;">Materi Pertemuan Ini</div>
+    <div class="info-card">
+      <div class="info-card-title">📖 Berkisah</div>
+      <div class="info-card-body">Kisah Abdullah bin Umar RA — sahabat yang sangat disiplin mengikuti setiap sunnah Rasulullah sekecil apapun, hingga dikenal sebagai sahabat paling teliti dalam beribadah.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">🕌 Aqidah & Akhlak</div>
+      <div class="info-card-body">Disiplin dalam ibadah dan disiplin dalam latihan adalah dua hal yang saling menguatkan. Dikaitkan dengan jadwal latihan sepakbola Jagad.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">🏆 Pesan Moral</div>
+      <div class="info-card-body">Kehebatan seorang Muslim bukan hanya di lapangan, tapi juga dalam konsistensinya beribadah kepada Allah.</div>
+    </div>
+    <div class="section-label" style="margin-bottom:0.75rem;">Fun Learning Tilawati</div>
+    <button class="fun-learning-btn" style="background:var(--purple); color:var(--white);" onclick="goto('screen-tanda')">
+      <div class="fun-btn-left">
+        <div class="fun-btn-label">Fun Learning</div>
+        <div class="fun-btn-title">✍️ Tanda Tanganku</div>
+        <div class="fun-btn-sub">Nilai bacaanmu sendiri!</div>
+      </div>
+      <div class="fun-btn-icon">→</div>
+    </button>
+  </div>
+</div>
+
+<!-- ===================== PERTEMUAN 4 ===================== -->
+<div class="screen" id="screen-p4">
+  <div class="page-header">
+    <button class="back-btn" onclick="goto('screen-home')">←</button>
+    <div class="page-header-text">
+      <div class="page-header-label">Pertemuan 4</div>
+      <div class="page-header-title">Menang & Kalah dengan Iman</div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="hero-card" style="background:var(--pink);">
+      <div class="hero-pertemuan">Pertemuan 4 · Jiwa Juara Muslim</div>
+      <div class="hero-title">Menang & Kalah dengan Iman</div>
+      <div class="hero-hadits">"Sungguh menakjubkan urusan seorang Mukmin, semua urusannya adalah kebaikan." — HR. Muslim</div>
+    </div>
+    <div class="section-label" style="margin-bottom:0.75rem;">Materi Pertemuan Ini</div>
+    <div class="info-card">
+      <div class="info-card-title">📖 Berkisah</div>
+      <div class="info-card-body">Kisah Perang Uhud — ketika kaum Muslimin mengalami kekalahan, namun Rasulullah dan para sahabat tetap tegar dan bangkit dengan iman yang lebih kuat.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">🕌 Aqidah & Akhlak</div>
+      <div class="info-card-body">Syukur dan sabar sebagai dua sisi koin seorang Mukmin. Bagaimana seorang atlet Muslim merespons kemenangan dan kekalahan dengan cara yang benar.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">🏆 Pesan Moral</div>
+      <div class="info-card-body">Juara sejati bukan yang selalu menang, tapi yang tetap bermartabat saat kalah dan tetap rendah hati saat menang.</div>
+    </div>
+    <div class="section-label" style="margin-bottom:0.75rem;">Fun Learning Tilawati</div>
+    <button class="fun-learning-btn" style="background:var(--pink); color:var(--white);" onclick="goto('screen-simulasi')">
+      <div class="fun-btn-left">
+        <div class="fun-btn-label">Fun Learning</div>
+        <div class="fun-btn-title">📋 Simulasi Ujian</div>
+        <div class="fun-btn-sub">Siap ujian Tilawati Jilid 3!</div>
+      </div>
+      <div class="fun-btn-icon">→</div>
+    </button>
+  </div>
+</div>
+
+<!-- ===================== GAME: TILAWATI DUEL ===================== -->
+<div class="screen" id="screen-duel">
+  <div class="page-header">
+    <button class="back-btn" onclick="goto('screen-p1')">←</button>
+    <div class="page-header-text">
+      <div class="page-header-label">Fun Learning · Pertemuan 1</div>
+      <div class="page-header-title">Tilawati Duel</div>
+    </div>
+  </div>
+  <div class="game-wrap">
+    <div class="stats-row col4">
+      <div class="stat-box"><div class="stat-label">Ronde</div><div class="stat-val" id="d-ronde">0/6</div></div>
+      <div class="stat-box"><div class="stat-label">Guru</div><div class="stat-val toska" id="d-guru">0</div></div>
+      <div class="stat-box"><div class="stat-label">Jagad</div><div class="stat-val blue" id="d-jagad">0</div></div>
+      <div class="stat-box"><div class="stat-label">Timer</div><div class="stat-val yellow" id="d-timer">--</div></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="d-progress" style="width:0%; background:var(--toska);"></div></div>
+    <div class="card-box" id="d-card">
+      <div id="d-start">
+        <div class="start-icon">⚔️</div>
+        <div class="start-title">Tilawati Duel!</div>
+        <div class="start-desc" style="margin:0.5rem 0;">Guru & Jagad adu cepat membaca kalimat Tilawati. Siapa paling cepat & benar, dia menang ronde!</div>
+        <div class="rules-box">
+          <div class="rule-item"><span class="rule-num">1</span><span>Kalimat muncul — siap membaca dalam hati</span></div>
+          <div class="rule-item"><span class="rule-num">2</span><span>Angkat tangan duluan → baca keras</span></div>
+          <div class="rule-item"><span class="rule-num">3</span><span>Guru nilai: benar & cepat = menang ronde</span></div>
+          <div class="rule-item"><span class="rule-num">4</span><span>6 ronde — skor tertinggi juara!</span></div>
+        </div>
+      </div>
+      <div id="d-game" style="display:none; width:100%; text-align:center;">
+        <div class="status-pill pill-running" id="d-status">Siap membaca!</div>
+        <div class="arabic-xl" id="d-kalimat"></div>
+        <div style="font-size:12px; color:var(--text-muted);" id="d-kalimat-label"></div>
+      </div>
+      <div id="d-result" style="display:none; width:100%;"></div>
+    </div>
+    <div class="btn-row-game" id="d-btns">
+      <button class="gbtn gbtn-primary" id="d-btn-start" onclick="duelStart()">Mulai Duel! ⚔️</button>
+      <button class="gbtn gbtn-toska" id="d-btn-guru" style="display:none;" onclick="duelJudge('guru')">Guru Menang</button>
+      <button class="gbtn gbtn-blue" id="d-btn-jagad" style="display:none;" onclick="duelJudge('jagad')">Jagad Menang</button>
+      <button class="gbtn gbtn-warn" id="d-btn-seri" style="display:none;" onclick="duelJudge('seri')">Seri / Ulang</button>
+      <button class="gbtn gbtn-gray" id="d-btn-next" style="display:none;" onclick="duelNext()">Ronde Berikutnya →</button>
+      <button class="gbtn gbtn-gray" id="d-btn-reset" style="display:none;" onclick="duelReset()">Main Lagi</button>
+    </div>
+    <div class="catatan-section" id="d-catatan" style="display:none;">
+      <div class="catatan-title">Catatan Guru — Evaluasi Kelancaran</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:8%;">#</th><th style="width:37%;">Kalimat</th><th style="width:25%;">Catatan Bacaan Jagad</th><th style="width:30%;">Tindak Lanjut</th></tr></thead>
+          <tbody id="d-catatan-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== GAME: RACE TO READ ===================== -->
+<div class="screen" id="screen-race">
+  <div class="page-header">
+    <button class="back-btn" onclick="goto('screen-p2')">←</button>
+    <div class="page-header-text">
+      <div class="page-header-label">Fun Learning · Pertemuan 2</div>
+      <div class="page-header-title">Race to Read</div>
+    </div>
+  </div>
+  <div class="game-wrap">
+    <div class="stats-row col3">
+      <div class="stat-box"><div class="stat-label">Baris</div><div class="stat-val" id="r-baris">0/5</div></div>
+      <div class="stat-box"><div class="stat-label">Lancar</div><div class="stat-val toska" id="r-lancar">0</div></div>
+      <div class="stat-box"><div class="stat-label">Perlu Latihan</div><div class="stat-val pink" id="r-macet">0</div></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="r-progress" style="width:0%; background:var(--blue);"></div></div>
+    <div class="card-box" id="r-card">
+      <div id="r-start">
+        <div class="start-icon">🏁</div>
+        <div class="start-title">Race to Read!</div>
+        <div class="start-desc" style="margin:0.5rem 0;">Jagad membaca 5 baris Tilawati satu per satu. Guru menilai setiap baris — lancar atau perlu latihan lagi.</div>
+        <div class="rules-box">
+          <div class="rule-item"><span class="rule-num">1</span><span>Baris muncul — langsung baca dengan suara keras</span></div>
+          <div class="rule-item"><span class="rule-num">2</span><span>Guru nilai: lancar atau perlu latihan</span></div>
+          <div class="rule-item"><span class="rule-num">3</span><span>Kalau macet, guru betulkan langsung</span></div>
+          <div class="rule-item"><span class="rule-num">4</span><span>Target: semua baris lancar sebelum ujian!</span></div>
+        </div>
+      </div>
+      <div id="r-game" style="display:none; width:100%; text-align:center;">
+        <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;" id="r-num">Baris 1 dari 5</div>
+        <div class="status-pill pill-running" id="r-status">Baca dengan suara keras!</div>
+        <div class="arabic-lg" id="r-kalimat" style="text-align:center; margin-top:1rem;"></div>
+      </div>
+      <div id="r-result" style="display:none; width:100%;"></div>
+    </div>
+    <div class="btn-row-game">
+      <button class="gbtn gbtn-primary" id="r-btn-start" onclick="raceStart()">Mulai Race! 🏁</button>
+      <button class="gbtn gbtn-success" id="r-btn-lancar" style="display:none;" onclick="raceJudge(true)">✓ Lancar</button>
+      <button class="gbtn gbtn-danger" id="r-btn-macet" style="display:none;" onclick="raceJudge(false)">✗ Perlu Latihan</button>
+      <button class="gbtn gbtn-gray" id="r-btn-next" style="display:none;" onclick="raceNext()">Baris Berikutnya →</button>
+      <button class="gbtn gbtn-gray" id="r-btn-reset" style="display:none;" onclick="raceReset()">Ulangi Race</button>
+    </div>
+    <div class="catatan-section" id="r-catatan" style="display:none;">
+      <div class="catatan-title">Catatan Guru — Titik Macet Jagad</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:8%;">#</th><th style="width:42%;">Bacaan</th><th style="width:15%;">Status</th><th style="width:35%;">Catatan & Tindak Lanjut</th></tr></thead>
+          <tbody id="r-catatan-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== WORKSHEET: TANDA TANGANKU ===================== -->
+<div class="screen" id="screen-tanda">
+  <div class="page-header">
+    <button class="back-btn" onclick="goto('screen-p3')">←</button>
+    <div class="page-header-text">
+      <div class="page-header-label">Fun Learning · Pertemuan 3</div>
+      <div class="page-header-title">Tanda Tanganku</div>
+    </div>
+  </div>
+  <div class="game-wrap">
+    <div class="ws-card" style="background:var(--gray); margin-bottom:1.25rem;">
+      <div style="font-size:13px; color:var(--text-muted); line-height:1.6;"><strong style="color:var(--navy);">Petunjuk:</strong> Baca setiap baris dengan suara keras, lalu nilai bacaanmu sendiri dengan jujur! Pilih: <strong style="color:var(--toska);">Lancar</strong>, <strong style="color:#c07a00;">Cukup Lancar</strong>, atau <strong style="color:var(--pink);">Perlu Diulang</strong>.</div>
+    </div>
+
+    <div class="ws-section">
+      <div class="ws-section-title">Bagian A — Penilaian Mandiri Per Baris</div>
+      <div class="ws-card">
+        <div class="ws-label">Baris 1</div>
+        <div class="ws-ar">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+        <div class="radio-row">
+          <label class="radio-opt opt-lancar"><input type="radio" name="t1" value="l"> Lancar</label>
+          <label class="radio-opt opt-cukup"><input type="radio" name="t1" value="c"> Cukup Lancar</label>
+          <label class="radio-opt opt-ulang"><input type="radio" name="t1" value="u"> Perlu Diulang</label>
+        </div>
+      </div>
+      <div class="ws-card">
+        <div class="ws-label">Baris 2</div>
+        <div class="ws-ar">اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ الرَّحْمٰنِ الرَّحِيْمِ</div>
+        <div class="radio-row">
+          <label class="radio-opt opt-lancar"><input type="radio" name="t2" value="l"> Lancar</label>
+          <label class="radio-opt opt-cukup"><input type="radio" name="t2" value="c"> Cukup Lancar</label>
+          <label class="radio-opt opt-ulang"><input type="radio" name="t2" value="u"> Perlu Diulang</label>
+        </div>
+      </div>
+      <div class="ws-card">
+        <div class="ws-label">Baris 3</div>
+        <div class="ws-ar">مٰلِكِ يَوْمِ الدِّيْنِ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ</div>
+        <div class="radio-row">
+          <label class="radio-opt opt-lancar"><input type="radio" name="t3" value="l"> Lancar</label>
+          <label class="radio-opt opt-cukup"><input type="radio" name="t3" value="c"> Cukup Lancar</label>
+          <label class="radio-opt opt-ulang"><input type="radio" name="t3" value="u"> Perlu Diulang</label>
+        </div>
+      </div>
+      <div class="ws-card">
+        <div class="ws-label">Baris 4</div>
+        <div class="ws-ar">اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ</div>
+        <div class="radio-row">
+          <label class="radio-opt opt-lancar"><input type="radio" name="t4" value="l"> Lancar</label>
+          <label class="radio-opt opt-cukup"><input type="radio" name="t4" value="c"> Cukup Lancar</label>
+          <label class="radio-opt opt-ulang"><input type="radio" name="t4" value="u"> Perlu Diulang</label>
+        </div>
+      </div>
+      <div class="ws-card">
+        <div class="ws-label">Baris 5</div>
+        <div class="ws-ar">صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ</div>
+        <div class="radio-row">
+          <label class="radio-opt opt-lancar"><input type="radio" name="t5" value="l"> Lancar</label>
+          <label class="radio-opt opt-cukup"><input type="radio" name="t5" value="c"> Cukup Lancar</label>
+          <label class="radio-opt opt-ulang"><input type="radio" name="t5" value="u"> Perlu Diulang</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="ws-section">
+      <div class="ws-section-title">Bagian B — Refleksi Jujur</div>
+      <div class="ws-card">
+        <div class="ws-label">Baris mana yang menurutmu paling susah? Kenapa?</div>
+        <div class="write-box"></div>
+      </div>
+      <div class="ws-card">
+        <div class="ws-label">Apa yang akan kamu lakukan untuk melatih baris yang masih macet?</div>
+        <div class="write-box"></div>
+      </div>
+    </div>
+
+    <div class="ws-section">
+      <div class="ws-section-title">Ringkasan Penilaian Mandiri</div>
+      <div class="btn-row-game" style="justify-content:flex-start; margin-bottom:0.75rem;">
+        <button class="gbtn gbtn-primary" onclick="tandaHitung()">Hitung Hasil ✓</button>
+      </div>
+      <div id="t-msg" style="display:none; font-size:13px; color:var(--text-muted); background:var(--gray); border-radius:var(--radius-sm); padding:0.75rem 1rem; line-height:1.6; margin-bottom:0.75rem;"></div>
+      <div class="summary-grid3">
+        <div class="sum-card sl"><div class="sum-num" id="t-sl">-</div><div class="sum-lbl">Lancar</div></div>
+        <div class="sum-card sc"><div class="sum-num" id="t-sc">-</div><div class="sum-lbl">Cukup</div></div>
+        <div class="sum-card su"><div class="sum-num" id="t-su">-</div><div class="sum-lbl">Perlu Ulang</div></div>
+      </div>
+    </div>
+
+    <div class="ws-section">
+      <div class="ws-section-title">Komitmen Jagad</div>
+      <div class="ws-card">
+        <div class="ws-label">Huruf/baris yang akan kamu latih sendiri sebelum pertemuan berikutnya:</div>
+        <div class="komitmen-box"></div>
+      </div>
+    </div>
+
+    <div class="ws-section">
+      <div class="ws-section-title">Catatan Guru</div>
+      <div class="ws-card">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div>
+            <div class="ws-label">Perbandingan penilaian Jagad vs Guru</div>
+            <div class="write-box" style="min-height:56px;"></div>
+          </div>
+          <div>
+            <div class="ws-label">Tindak lanjut pertemuan berikutnya</div>
+            <div class="write-box" style="min-height:56px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SIMULASI UJIAN ===================== -->
+<div class="screen" id="screen-simulasi">
+  <div class="page-header">
+    <button class="back-btn" onclick="goto('screen-p4')">←</button>
+    <div class="page-header-text">
+      <div class="page-header-label">Fun Learning · Pertemuan 4</div>
+      <div class="page-header-title">Simulasi Ujian Tilawati 3</div>
+    </div>
+  </div>
+  <div class="game-wrap">
+    <div class="ws-card" style="background:var(--gray); margin-bottom:1.25rem;">
+      <div style="font-size:13px; color:var(--text-muted); line-height:1.6;"><strong style="color:var(--navy);">Untuk Guru:</strong> Ini simulasi ujian resmi Tilawati Jilid 3. Jagad membaca seperti kondisi ujian sesungguhnya — guru bertindak sebagai penguji yang objektif.</div>
+    </div>
+
+    <div class="info-header">
+      <div class="info-field"><div class="info-field-label">Nama Murid</div><div class="info-field-line"></div></div>
+      <div class="info-field"><div class="info-field-label">Tanggal</div><div class="info-field-line"></div></div>
+      <div class="info-field"><div class="info-field-label">Guru Penguji</div><div class="info-field-line"></div></div>
+    </div>
+
+    <div class="ws-section">
+      <div class="ws-section-title">Timer Ujian</div>
+      <div class="timer-display" id="sim-timer">10:00</div>
+      <div class="progress-bar"><div class="progress-fill" id="sim-progress" style="width:0%; background:var(--pink);"></div></div>
+      <div class="btn-row-game">
+        <button class="gbtn gbtn-primary" id="sim-btn-mulai" onclick="simMulai()">Mulai Ujian</button>
+        <button class="gbtn gbtn-success" id="sim-btn-selesai" style="display:none;" onclick="simSelesai()">Selesai Membaca</button>
+      </div>
+    </div>
+
+    <div class="ws-section">
+      <div class="ws-section-title">Fase 1 — Membaca Bersambung</div>
+      <div class="ws-card">
+        <div class="ws-label" style="margin-bottom:0.75rem;">Jagad membaca bacaan berikut tanpa berhenti:</div>
+        <div class="arabic-md" style="text-align:right;">
+          بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ ۝ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۝ الرَّحْمٰنِ الرَّحِيْمِ ۝ مٰلِكِ يَوْمِ الدِّيْنِ ۝ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ۝ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝ صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ
+        </div>
+      </div>
+    </div>
+
+    <div class="ws-section">
+      <div class="ws-section-title">Fase 2 — Penilaian Guru Penguji</div>
+      <div class="ws-card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:30%;">Aspek</th><th style="width:40%;">Indikator</th><th style="width:15%;">Nilai (0–25)</th><th style="width:15%;">Catatan</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:700;">Kelancaran</td><td style="color:var(--text-muted); font-size:11px;">Membaca tanpa terbata-bata</td><td><input class="score-input" type="number" min="0" max="25" placeholder="0" id="sim-n1"></td><td><div class="answer-line"></div></td></tr>
+              <tr><td style="font-weight:700;">Kefasihan Lafadz</td><td style="color:var(--text-muted); font-size:11px;">Pengucapan huruf tepat</td><td><input class="score-input" type="number" min="0" max="25" placeholder="0" id="sim-n2"></td><td><div class="answer-line"></div></td></tr>
+              <tr><td style="font-weight:700;">Ketepatan Harakat</td><td style="color:var(--text-muted); font-size:11px;">Fathah, kasrah, dhammah tepat</td><td><input class="score-input" type="number" min="0" max="25" placeholder="0" id="sim-n3"></td><td><div class="answer-line"></div></td></tr>
+              <tr><td style="font-weight:700;">Waqaf & Washol</td><td style="color:var(--text-muted); font-size:11px;">Berhenti & sambung di tempat tepat</td><td><input class="score-input" type="number" min="0" max="25" placeholder="0" id="sim-n4"></td><td><div class="answer-line"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="btn-row-game" style="justify-content:flex-start; margin-top:1rem; margin-bottom:0;">
+          <button class="gbtn gbtn-primary" onclick="simHitung()">Hitung Nilai Akhir</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="sim-hasil" style="display:none; margin-bottom:1.5rem;">
+      <div class="result-box">
+        <div class="result-big" id="sim-nilai">0</div>
+        <div class="result-label">Nilai Akhir Simulasi (dari 100)</div>
+        <div id="sim-status-pill"></div>
+        <div class="result-msg" id="sim-msg" style="margin-top:0.75rem;"></div>
+      </div>
+    </div>
+
+    <div class="ws-section">
+      <div class="ws-section-title">Fase 3 — Rekomendasi Guru</div>
+      <div class="ws-card">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div>
+            <div class="ws-label" style="margin-bottom:8px;">Kesiapan ujian resmi:</div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;"><input type="radio" name="sim-siap"> Siap ujian resmi Jilid 3</label>
+              <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;"><input type="radio" name="sim-siap"> Perlu 1–2 pertemuan lagi</label>
+              <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;"><input type="radio" name="sim-siap"> Perlu review menyeluruh</label>
+            </div>
+          </div>
+          <div>
+            <div class="ws-label">Catatan akhir untuk Jagad:</div>
+            <div class="write-box" style="min-height:80px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ws-section">
+      <div class="ws-section-title">Tanda Tangan</div>
+      <div class="sign-grid">
+        <div class="sign-card"><div class="sign-space"></div><div class="sign-label">Guru Penguji</div></div>
+        <div class="sign-card"><div class="sign-space"></div><div class="sign-label">Jagad Raya</div></div>
+      </div>
+    </div>
+    <div class="footer-note">Batas.study · Simulasi Ujian Tilawati Jilid 3</div>
+  </div>
+</div>
+
+<script>
+// ---- NAVIGATION ----
+function goto(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ---- DUEL ----
+var duelData = [
+  { ar: 'بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ', label: 'Basmalah' },
+  { ar: 'اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ', label: 'Al-Fatihah: 2' },
+  { ar: 'اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ', label: 'Al-Fatihah: 5' },
+  { ar: 'صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ', label: 'Al-Fatihah: 7a' },
+  { ar: 'وَالْعَصْرِ اِنَّ الْاِنْسَانَ لَفِيْ خُسْرٍ', label: 'Al-Asr: 1-2' },
+  { ar: 'قُلْ هُوَ اللهُ اَحَدٌ اَللهُ الصَّمَدُ', label: 'Al-Ikhlas: 1-2' },
+];
+var duelIdx=0, duelGuru=0, duelJagadScore=0, duelTimer=0, duelInterval=null, duelDone=false, duelResults=[];
+
+function pad2(n){return n<10?'0'+n:String(n);}
+function duelStart(){
+  document.getElementById('d-start').style.display='none';
+  document.getElementById('d-game').style.display='block';
+  document.getElementById('d-btn-start').style.display='none';
+  duelShowRonde();
+  duelInterval=setInterval(function(){
+    duelTimer++;
+    var s=Math.floor(duelTimer/10), f=duelTimer%10;
+    document.getElementById('d-timer').textContent=pad2(s)+'.'+f;
+  },100);
+}
+function duelShowRonde(){
+  if(duelIdx>=duelData.length){duelEnd();return;}
+  var k=duelData[duelIdx];
+  document.getElementById('d-kalimat').textContent=k.ar;
+  document.getElementById('d-kalimat-label').textContent=k.label;
+  document.getElementById('d-status').textContent='Siap — angkat tangan duluan!';
+  document.getElementById('d-status').className='status-pill pill-running';
+  document.getElementById('d-ronde').textContent=(duelIdx+1)+'/6';
+  document.getElementById('d-progress').style.width=Math.round((duelIdx/duelData.length)*100)+'%';
+  document.getElementById('d-btn-guru').style.display='inline-block';
+  document.getElementById('d-btn-jagad').style.display='inline-block';
+  document.getElementById('d-btn-seri').style.display='inline-block';
+  document.getElementById('d-btn-next').style.display='none';
+  duelResults.push({ronde:duelIdx+1,ar:k.ar,label:k.label});
+}
+function duelJudge(w){
+  if(w==='seri'){duelTimer=0;document.getElementById('d-timer').textContent='--';return;}
+  clearInterval(duelInterval);
+  var t=document.getElementById('d-timer').textContent;
+  if(w==='guru'){duelGuru++;document.getElementById('d-status').textContent='Guru menang! ('+t+'s)';document.getElementById('d-status').className='status-pill pill-running';}
+  else{duelJagadScore++;document.getElementById('d-status').textContent='Jagad menang! ('+t+'s)';document.getElementById('d-status').className='status-pill pill-done';}
+  document.getElementById('d-guru').textContent=duelGuru;
+  document.getElementById('d-jagad').textContent=duelJagadScore;
+  document.getElementById('d-btn-guru').style.display='none';
+  document.getElementById('d-btn-jagad').style.display='none';
+  document.getElementById('d-btn-seri').style.display='none';
+  document.getElementById('d-btn-next').style.display='inline-block';
+  duelIdx++;
+  duelTimer=0;
+  duelInterval=setInterval(function(){duelTimer++;var s=Math.floor(duelTimer/10),f=duelTimer%10;document.getElementById('d-timer').textContent=pad2(s)+'.'+f;},100);
+}
+function duelNext(){document.getElementById('d-btn-next').style.display='none';duelShowRonde();}
+function duelEnd(){
+  if(duelDone)return; duelDone=true;
+  clearInterval(duelInterval);
+  document.getElementById('d-game').style.display='none';
+  document.getElementById('d-btn-guru').style.display='none';
+  document.getElementById('d-btn-jagad').style.display='none';
+  document.getElementById('d-btn-seri').style.display='none';
+  document.getElementById('d-btn-next').style.display='none';
+  document.getElementById('d-btn-reset').style.display='inline-block';
+  document.getElementById('d-ronde').textContent='6/6';
+  document.getElementById('d-progress').style.width='100%';
+  var msg='', hadiah='';
+  if(duelJagadScore>duelGuru){msg='Luar biasa! Jagad menang duel hari ini. Bacaan sudah sangat lancar!';hadiah='🍫 Jagad menang — dapat Snickers sebagai juara duel!';}
+  else if(duelGuru>duelJagadScore){msg='Guru menang kali ini — tapi Jagad sudah berjuang keras! Terus latihan ya.';hadiah='🍫 Jagad kalah — tapi tetap dapat Snickers karena sudah berani berduel!';}
+  else{msg='Seri! Pertandingan yang sangat sengit. Keduanya sama-sama hebat hari ini!';hadiah='🍫 Seri — Jagad tetap dapat Snickers karena sudah berduel dengan gagah!';}
+  document.getElementById('d-result').style.display='block';
+  document.getElementById('d-result').innerHTML='<div class="result-grid2"><div class="result-card" style="background:#e8f8f4;"><div class="result-name">Guru</div><div class="result-score-num" style="color:var(--toska);">'+duelGuru+'</div></div><div class="result-card" style="background:#e8f4fd;"><div class="result-name">Jagad</div><div class="result-score-num" style="color:var(--blue);">'+duelJagadScore+'</div></div></div><div class="result-msg">'+msg+'</div><div class="hadiah-pill">'+hadiah+'</div>';
+  duelBuildCatatan();
+}
+function duelBuildCatatan(){
+  document.getElementById('d-catatan').style.display='block';
+  var tbody=document.getElementById('d-catatan-body');
+  tbody.innerHTML='';
+  duelResults.forEach(function(d){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td style="font-weight:700;">'+d.ronde+'</td><td><div style="font-size:16px;direction:rtl;text-align:right;line-height:2;">'+d.ar+'</div><div style="font-size:10px;color:var(--text-muted);">'+d.label+'</div></td><td><div class="answer-line" style="min-height:40px;"></div></td><td><div class="answer-line" style="min-height:40px;"></div></td>';
+    tbody.appendChild(tr);
+  });
+}
+function duelReset(){
+  duelIdx=0;duelGuru=0;duelJagadScore=0;duelTimer=0;duelDone=false;duelResults=[];
+  clearInterval(duelInterval);
+  document.getElementById('d-guru').textContent=0;
+  document.getElementById('d-jagad').textContent=0;
+  document.getElementById('d-timer').textContent='--';
+  document.getElementById('d-ronde').textContent='0/6';
+  document.getElementById('d-progress').style.width='0%';
+  document.getElementById('d-result').style.display='none';
+  document.getElementById('d-result').innerHTML='';
+  document.getElementById('d-start').style.display='block';
+  document.getElementById('d-game').style.display='none';
+  document.getElementById('d-btn-start').style.display='inline-block';
+  document.getElementById('d-btn-reset').style.display='none';
+  document.getElementById('d-catatan').style.display='none';
+  document.getElementById('d-catatan-body').innerHTML='';
+}
+
+// ---- RACE ----
+var raceData = [
+  { ar: 'بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ', label: 'Baris 1' },
+  { ar: 'اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ الرَّحْمٰنِ الرَّحِيْمِ', label: 'Baris 2' },
+  { ar: 'مٰلِكِ يَوْمِ الدِّيْنِ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ', label: 'Baris 3' },
+  { ar: 'اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ', label: 'Baris 4' },
+  { ar: 'صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ', label: 'Baris 5' },
+];
+var raceIdx=0, raceLancar=0, raceMacet=0, raceDone=false, raceResults=[];
+
+function raceStart(){
+  document.getElementById('r-start').style.display='none';
+  document.getElementById('r-game').style.display='block';
+  document.getElementById('r-btn-start').style.display='none';
+  raceShowBaris();
+}
+function raceShowBaris(){
+  if(raceIdx>=raceData.length){raceEnd();return;}
+  var b=raceData[raceIdx];
+  document.getElementById('r-kalimat').textContent=b.ar;
+  document.getElementById('r-num').textContent='Baris '+(raceIdx+1)+' dari '+raceData.length;
+  document.getElementById('r-status').textContent='Baca dengan suara keras!';
+  document.getElementById('r-status').className='status-pill pill-running';
+  document.getElementById('r-baris').textContent=(raceIdx+1)+'/5';
+  document.getElementById('r-progress').style.width=Math.round((raceIdx/raceData.length)*100)+'%';
+  document.getElementById('r-btn-lancar').style.display='inline-block';
+  document.getElementById('r-btn-macet').style.display='inline-block';
+  document.getElementById('r-btn-next').style.display='none';
+}
+function raceJudge(isLancar){
+  var b=raceData[raceIdx];
+  raceResults.push({idx:raceIdx+1,ar:b.ar,label:b.label,lancar:isLancar});
+  if(isLancar){raceLancar++;document.getElementById('r-status').textContent='Lancar! Lanjut baris berikutnya.';document.getElementById('r-status').className='status-pill pill-done';}
+  else{raceMacet++;document.getElementById('r-status').textContent='Perlu latihan — guru betulkan dulu!';document.getElementById('r-status').className='status-pill pill-danger';}
+  document.getElementById('r-lancar').textContent=raceLancar;
+  document.getElementById('r-macet').textContent=raceMacet;
+  document.getElementById('r-btn-lancar').style.display='none';
+  document.getElementById('r-btn-macet').style.display='none';
+  document.getElementById('r-btn-next').style.display='inline-block';
+  raceIdx++;
+  document.getElementById('r-baris').textContent=raceIdx+'/5';
+  document.getElementById('r-progress').style.width=Math.round((raceIdx/raceData.length)*100)+'%';
+}
+function raceNext(){document.getElementById('r-btn-next').style.display='none';raceShowBaris();}
+function raceEnd(){
+  if(raceDone)return;raceDone=true;
+  document.getElementById('r-game').style.display='none';
+  document.getElementById('r-btn-lancar').style.display='none';
+  document.getElementById('r-btn-macet').style.display='none';
+  document.getElementById('r-btn-next').style.display='none';
+  document.getElementById('r-btn-reset').style.display='inline-block';
+  document.getElementById('r-baris').textContent='5/5';
+  document.getElementById('r-progress').style.width='100%';
+  var pct=Math.round((raceLancar/raceData.length)*100), msg='';
+  if(pct===100)msg='Sempurna! Semua baris lancar. Jagad sudah siap ujian Jilid 3! 🎉';
+  else if(pct>=80)msg='Hampir sempurna! Tinggal sedikit — latihan baris yang macet ya.';
+  else if(pct>=60)msg='Lumayan bagus! Masih ada beberapa baris yang perlu dilatih lagi.';
+  else msg='Masih perlu latihan lebih banyak. Yuk ulang baris yang macet bersama guru!';
+  document.getElementById('r-result').style.display='block';
+  document.getElementById('r-result').innerHTML='<div class="result-grid2"><div class="result-card" style="background:#e8f8f4;"><div class="result-name">Lancar</div><div class="result-score-num" style="color:var(--toska);">'+raceLancar+'</div></div><div class="result-card" style="background:#fde8ef;"><div class="result-name">Perlu Latihan</div><div class="result-score-num" style="color:var(--pink);">'+raceMacet+'</div></div></div><div class="result-msg">'+msg+'</div>';
+  raceBuildCatatan();
+}
+function raceBuildCatatan(){
+  document.getElementById('r-catatan').style.display='block';
+  var tbody=document.getElementById('r-catatan-body');
+  tbody.innerHTML='';
+  raceResults.forEach(function(d){
+    var tag=d.lancar?'<span class="tag-lancar">Lancar</span>':'<span class="tag-macet">Perlu Latihan</span>';
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td style="font-weight:700;">'+d.idx+'</td><td><div style="font-size:16px;direction:rtl;text-align:right;line-height:2;">'+d.ar+'</div><div style="font-size:10px;color:var(--text-muted);">'+d.label+'</div></td><td>'+tag+'</td><td><div class="answer-line" style="min-height:40px;"></div></td>';
+    tbody.appendChild(tr);
+  });
+}
+function raceReset(){
+  raceIdx=0;raceLancar=0;raceMacet=0;raceDone=false;raceResults=[];
+  document.getElementById('r-lancar').textContent=0;
+  document.getElementById('r-macet').textContent=0;
+  document.getElementById('r-baris').textContent='0/5';
+  document.getElementById('r-progress').style.width='0%';
+  document.getElementById('r-result').style.display='none';
+  document.getElementById('r-result').innerHTML='';
+  document.getElementById('r-start').style.display='block';
+  document.getElementById('r-game').style.display='none';
+  document.getElementById('r-btn-start').style.display='inline-block';
+  document.getElementById('r-btn-reset').style.display='none';
+  document.getElementById('r-catatan').style.display='none';
+  document.getElementById('r-catatan-body').innerHTML='';
+}
+
+// ---- TANDA TANGANKU ----
+function tandaHitung(){
+  var names=['t1','t2','t3','t4','t5'],l=0,c=0,u=0,k=0;
+  names.forEach(function(n){
+    var v=document.querySelector('input[name="'+n+'"]:checked');
+    if(!v){k++;return;}
+    if(v.value==='l')l++;
+    else if(v.value==='c')c++;
+    else u++;
+  });
+  var msg='';
+  if(k>0){msg='Ada '+k+' baris yang belum dinilai. Lengkapi dulu ya!';}
+  else{
+    document.getElementById('t-sl').textContent=l;
+    document.getElementById('t-sc').textContent=c;
+    document.getElementById('t-su').textContent=u;
+    if(l===5)msg='Luar biasa! Jagad menilai semua baris lancar. Guru akan verifikasi — kalau memang begitu, siap ujian!';
+    else if(u===0)msg='Bagus! Tidak ada yang perlu diulang. Fokus pada yang cukup lancar dulu.';
+    else if(u>=3)msg='Jujur sekali! Ada beberapa baris yang perlu latihan ekstra. Yuk ulang bersama guru.';
+    else msg='Terima kasih sudah jujur! Baris yang perlu diulang akan kita latih bersama.';
+  }
+  document.getElementById('t-msg').style.display='block';
+  document.getElementById('t-msg').textContent=msg;
+}
+
+// ---- SIMULASI ----
+var simSeconds=600, simInterval=null, simRunning=false;
+function simPad(n){return n<10?'0'+n:String(n);}
+function simUpdateDisplay(){
+  var m=Math.floor(simSeconds/60),s=simSeconds%60;
+  document.getElementById('sim-timer').textContent=simPad(m)+':'+simPad(s);
+  var pct=Math.round(((600-simSeconds)/600)*100);
+  document.getElementById('sim-progress').style.width=pct+'%';
+  if(simSeconds<=60)document.getElementById('sim-timer').className='timer-display warn';
+}
+function simMulai(){
+  if(simRunning)return;
+  simRunning=true;
+  document.getElementById('sim-btn-mulai').style.display='none';
+  document.getElementById('sim-btn-selesai').style.display='inline-block';
+  simInterval=setInterval(function(){
+    if(simSeconds<=0){clearInterval(simInterval);simSelesai();return;}
+    simSeconds--;simUpdateDisplay();
+  },1000);
+}
+function simSelesai(){
+  clearInterval(simInterval);simRunning=false;
+  document.getElementById('sim-btn-selesai').style.display='none';
+}
+function simHitung(){
+  var n1=parseInt(document.getElementById('sim-n1').value)||0;
+  var n2=parseInt(document.getElementById('sim-n2').value)||0;
+  var n3=parseInt(document.getElementById('sim-n3').value)||0;
+  var n4=parseInt(document.getElementById('sim-n4').value)||0;
+  var total=Math.min(n1+n2+n3+n4,100);
+  document.getElementById('sim-nilai').textContent=total;
+  document.getElementById('sim-hasil').style.display='block';
+  var sp=document.getElementById('sim-status-pill'), msg='';
+  if(total>=80){sp.className='lulus-pill';sp.textContent='Lulus Simulasi ✓';msg='Alhamdulillah! Jagad siap menghadapi ujian Tilawati Jilid 3 yang sesungguhnya. Terus jaga kualitas bacaan!';}
+  else if(total>=65){sp.className='gagal-pill';sp.textContent='Hampir Lulus';msg='Sudah bagus! Masih perlu sedikit perbaikan sebelum ujian resmi. Fokus pada aspek yang nilainya rendah.';}
+  else{sp.className='gagal-pill';sp.textContent='Belum Lulus Simulasi';msg='Masih perlu latihan lebih banyak. Jangan menyerah — review bersama guru dan ulangi bagian yang masih lemah.';}
+  document.getElementById('sim-msg').textContent=msg;
+  document.getElementById('sim-hasil').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
